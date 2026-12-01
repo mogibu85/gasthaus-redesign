@@ -284,3 +284,32 @@ h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.05;letter-spac
   .story-grid{grid-template-columns:1fr}
   .gallery{grid-template-columns:repeat(2,1fr)}
 }
+
+/* ---------- STÖRER (Gänseessen) ---------- */
+:root{--st-h:52px}
+.stoerer{position:relative;z-index:60;height:var(--st-h);background:var(--burg);color:var(--cream);
+  display:flex;align-items:center;justify-content:center;gap:.9rem;padding:0 clamp(.75rem,3vw,2rem);
+  font-size:.95rem;line-height:1.2;overflow:hidden}
+.stoerer__open{all:unset;cursor:pointer;display:flex;align-items:center;gap:.9rem;min-width:0}
+.stoerer__open:focus-visible{outline:2px solid var(--cream);outline-offset:3px;border-radius:6px}
+.stoerer img{height:calc(var(--st-h) - 14px);width:auto;border-radius:4px;box-shadow:0 1px 6px rgba(0,0,0,.35);flex:none}
+.stoerer__txt{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stoerer__txt b{font-family:var(--display);font-weight:700;font-size:1.1em;margin-right:.5em}
+.stoerer__more{flex:none;font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+body.has-stoerer .site-header:not(.solid){top:var(--st-h)}
+.lb{position:fixed;inset:0;z-index:200;background:rgba(10,18,11,.9);display:none;overflow:auto;padding:3.2rem 1rem 1.5rem}
+.lb.open{display:flex}
+.lb__in{margin:auto;display:flex;gap:1rem;width:min(100%,1000px);justify-content:center;align-items:flex-start}
+.lb__in img{width:calc(50% - .5rem);height:auto;border-radius:8px;max-height:calc(100svh - 5rem);object-fit:contain;object-position:top}
+.lb__x{all:unset;cursor:pointer;position:fixed;top:.6rem;right:.8rem;z-index:2;width:2.4rem;height:2.4rem;border-radius:50%;
+  background:rgba(254,253,244,.16);color:var(--cream);font-size:1.7rem;line-height:2.4rem;text-align:center}
+.lb__x:hover{background:rgba(254,253,244,.3)}
+@media (max-width:720px){
+  :root{--st-h:56px}
+  .stoerer{font-size:.82rem;gap:.6rem;justify-content:flex-start}
+  .stoerer__open{width:100%}
+  .stoerer__more{font-size:.78rem;margin-left:auto}
+  .stoerer__long{display:none}
+  .lb__in{flex-direction:column;align-items:center}
+  .lb__in img{width:min(100%,420px);max-height:none}
+}

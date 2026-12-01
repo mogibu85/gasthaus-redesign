@@ -11,7 +11,23 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..600&family=Hanken+Grotesk:ital,wght@0,300..700;1,400..600&display=swap">
 <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="has-stoerer">
+
+<!-- ===================== STÖRER: Gänseessen ===================== -->
+<aside class="stoerer" aria-label="Aktion Gänseessen">
+  <button class="stoerer__open" type="button" aria-haspopup="dialog" aria-controls="gaense-lb">
+    <img src="img/gaense-thumb.jpg" alt="Poster Gänseessen" width="40" height="50">
+    <span class="stoerer__txt"><b>Gänseessen</b>Gänsekeule 29,50&nbsp;€<span class="stoerer__long"> · ganze Gans auf Vorbestellung</span></span>
+    <span class="stoerer__more">Poster ansehen</span>
+  </button>
+</aside>
+<div class="lb" id="gaense-lb" role="dialog" aria-modal="true" aria-label="Gänseessen Poster">
+  <button class="lb__x" type="button" aria-label="Schließen">&times;</button>
+  <div class="lb__in">
+    <img src="img/gaense-1.jpg" alt="Gänseessen – jetzt bei uns, mit Rotkraut, Klößen, Sauce und Maronen" loading="lazy">
+    <img src="img/gaense-2.jpg" alt="Gänsekeule 29,50 € pro Portion, ganze Gans auf Vorbestellung, Reservierung 069 66129987" loading="lazy">
+  </div>
+</div>
 
 <header class="site-header">
   <a href="index.html" class="logo" aria-label="Gasthaus Ginnheimer Höhe">
@@ -163,6 +179,16 @@
   // Mobile-Nav
   const t=document.querySelector('.nav-toggle'), n=document.querySelector('.nav');
   t.addEventListener('click',()=>n.classList.toggle('open'));
+  // Gänseessen-Störer: Poster-Popup
+  (function(){
+    const lb=document.getElementById('gaense-lb'), o=document.querySelector('.stoerer__open');
+    if(!lb||!o)return;
+    const close=()=>{lb.classList.remove('open');o.focus()};
+    o.addEventListener('click',()=>{lb.classList.add('open');lb.querySelector('.lb__x').focus()});
+    lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('lb__x'))close()});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('open'))close()});
+  })();
+
   n.addEventListener('click',e=>{if(e.target.tagName==='A')n.classList.remove('open')});
   // Betriebsferien-Hinweise ab 26.11.2026 automatisch ausblenden
   if (new Date() >= new Date(2026, 10, 26)) {
